@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Analyse MIDI — Titre & Valeurs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="src/styles.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <h1>Analyse MIDI</h1>
+        <div class="actions">
+            <label class="file">
+                <!-- ⬅️ UN SEUL FICHIER, pas de 'multiple' -->
+                <input type="file" id="midiFile" accept=".mid,.midi" />
+                <span>Choisir un fichier .mid</span>
+            </label>
+            <button id="exportJson" disabled>Exporter l’analyse (.json)</button>
+            <button id="exportMatrix" disabled>Exporter la matrice (.matrix.json)</button>
+        </div>
+    </header>
+
+    <main id="content" class="container">
+        <section id="global" class="card">
+            <h2>Aperçu global</h2>
+            <div id="global-grid" class="grid"></div>
+        </section>
+
+        <section id="tempos" class="card">
+            <h2>Tempos</h2>
+            <div id="tempos-list" class="list"></div>
+        </section>
+
+        <section id="signatures" class="card two">
+            <div>
+                <h2>Mesures (Time Signatures)</h2>
+                <div id="timesigs-list" class="list"></div>
+            </div>
+            <div>
+                <h2>Tonalités (Key Signatures)</h2>
+                <div id="keysigs-list" class="list"></div>
+            </div>
+        </section>
+
+        <section id="tracks" class="card">
+            <h2>Pistes</h2>
+            <div class="table-wrap">
+                <table id="tracks-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nom</th>
+                            <th>Instrument</th>
+                            <th>Canal</th>
+                            <th>Notes</th>
+                            <th>Pitch min–max</th>
+                            <th>Durée piste</th>
+                            <th>Densité (notes/s)</th>
+                            <th>Vélocité moy. (0–127)</th>
+                            <th>CC utilisés</th>
+                            <th>Pitch Bend</th>
+                            <th>Aftertouch</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tracks-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lib locale -->
+    <script src="libs/Midi.js"></script>
+    <!-- App -->
+    <script src="src/app.js"></script>
+</body>
+
+</html>
